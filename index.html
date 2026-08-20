@@ -8,16 +8,19 @@
 
 <style>
 
+/* =========================================
+   RESET
+========================================= */
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: Inter, Arial, sans-serif;
-    background:
-        radial-gradient(circle at top, #16251c 0%, #0b0f14 45%);
-    color: #f5f7fa;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f4f1ea;
+    color: #1d211e;
     min-height: 100vh;
 }
 
@@ -27,391 +30,573 @@ select {
     font-family: inherit;
 }
 
+
+/* =========================================
+   GENERAL
+========================================= */
+
 .container {
-    max-width: 1200px;
+    max-width: 1180px;
     margin: auto;
-    padding: 40px 24px;
+    padding: 42px 28px 80px;
 }
 
-/* ================================
+.logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: #20251f;
+}
+
+.logo span {
+    color: #526b55;
+}
+
+
+/* =========================================
    START SCREEN
-================================ */
+========================================= */
 
 #startScreen {
-    min-height: 90vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 30px;
+    background:
+        linear-gradient(
+            180deg,
+            #f7f4ee 0%,
+            #efebe2 100%
+        );
 }
 
 .start-card {
     width: 100%;
-    max-width: 700px;
-    background: rgba(17, 22, 29, 0.95);
-    border: 1px solid #29333e;
-    border-radius: 24px;
-    padding: 50px;
-    box-shadow: 0 30px 100px rgba(0,0,0,0.4);
+    max-width: 720px;
+    background: #fbfaf7;
+    border: 1px solid #d9d4ca;
+    border-radius: 6px;
+    padding: 58px 64px;
+    box-shadow: 0 20px 60px rgba(42, 39, 31, 0.08);
 }
 
-.logo {
-    font-size: 28px;
-    font-weight: 900;
-    margin-bottom: 35px;
-}
-
-.logo span {
-    color: #4ade80;
+.start-card .logo {
+    margin-bottom: 70px;
 }
 
 .start-card h1 {
-    font-size: 48px;
-    line-height: 1.05;
-    margin: 0 0 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 0.98;
+    letter-spacing: -3px;
+    margin: 0 0 22px;
+    color: #20231f;
+    max-width: 620px;
 }
 
 .subtitle {
-    color: #8d98a7;
-    font-size: 18px;
-    line-height: 1.6;
-    margin-bottom: 35px;
+    color: #686b64;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 570px;
+    margin-bottom: 45px;
 }
 
+
+/* =========================================
+   FORM
+========================================= */
+
 .form-group {
-    margin-bottom: 22px;
+    margin-bottom: 25px;
 }
 
 .form-group label {
     display: block;
-    color: #aeb7c2;
-    font-size: 14px;
+    color: #76776f;
+    font-size: 11px;
     font-weight: 700;
-    margin-bottom: 9px;
+    letter-spacing: 1.4px;
+    margin-bottom: 10px;
 }
 
 select,
 input {
     width: 100%;
-    background: #0d1218;
-    border: 1px solid #303a46;
-    color: white;
-    border-radius: 12px;
-    padding: 15px;
-    font-size: 16px;
+    background: #f6f3ed;
+    border: 1px solid #d4cfc4;
+    color: #262a26;
+    border-radius: 4px;
+    padding: 14px 15px;
+    font-size: 15px;
     outline: none;
+    transition: border-color 0.2s ease;
 }
 
 select:focus,
 input:focus {
-    border-color: #4ade80;
+    border-color: #687e6a;
 }
+
+
+/* =========================================
+   CAPITAL BUTTONS
+========================================= */
 
 .capital-options {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 7px;
 }
 
 .capital-button {
-    background: #161d25;
-    color: #cdd4dc;
-    border: 1px solid #303a46;
+    background: #f6f3ed;
+    color: #62655e;
+    border: 1px solid #d4cfc4;
+    padding: 13px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+
+.capital-button:hover {
+    background: #eeeae1;
+    transform: none;
 }
 
 .capital-button.selected {
-    background: #193c27;
-    border-color: #4ade80;
-    color: #4ade80;
+    background: #34483a;
+    border-color: #34483a;
+    color: #f7f5ef;
 }
+
+
+/* =========================================
+   START BUTTON
+========================================= */
 
 .start-button {
     width: 100%;
-    background: #4ade80;
-    color: #06120a;
+    background: #34483a;
+    color: #f8f6f0;
     border: none;
-    padding: 18px;
-    border-radius: 13px;
-    font-size: 17px;
-    font-weight: 900;
+    padding: 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
     cursor: pointer;
     margin-top: 12px;
-    transition: 0.2s;
+    transition: background 0.2s ease;
 }
 
 .start-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(74,222,128,0.2);
+    background: #27382c;
+    transform: none;
+    box-shadow: none;
 }
 
 .warning {
-    color: #8d98a7;
-    font-size: 12px;
+    color: #99978f;
+    font-size: 11px;
     margin-top: 15px;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 
-/* ================================
-   GAME
-================================ */
-
-#gameScreen {
-    display: none;
-}
+/* =========================================
+   GAME HEADER
+========================================= */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #d8d3c9;
+    margin-bottom: 58px;
 }
 
 .cash {
-    background: #141a22;
-    padding: 12px 18px;
-    border-radius: 12px;
-    border: 1px solid #252d38;
+    color: #6d6e68;
+    font-size: 13px;
 }
 
+.cash strong {
+    color: #242824;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
 .hero {
-    margin-bottom: 30px;
+    margin-bottom: 38px;
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin-bottom: 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin: 0 0 12px;
+    color: #20231f;
 }
 
 .hero p {
-    color: #8d98a7;
-    font-size: 17px;
+    color: #777870;
+    font-size: 15px;
+    line-height: 1.6;
 }
+
+
+/* =========================================
+   GRID
+========================================= */
 
 .grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 20px;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 22px;
 }
+
+
+/* =========================================
+   CARDS
+========================================= */
 
 .card {
-    background: #11161d;
-    border: 1px solid #242c36;
-    border-radius: 18px;
-    padding: 24px;
+    background: #fbfaf7;
+    border: 1px solid #d9d4ca;
+    border-radius: 5px;
+    padding: 25px;
 }
 
+.card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: 23px;
+    letter-spacing: -0.5px;
+    margin-top: 0;
+    color: #252924;
+}
+
+
+/* =========================================
+   CHART
+========================================= */
+
 .chart-card {
-    min-height: 420px;
+    min-height: 410px;
 }
 
 .chart-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+    align-items: flex-start;
+    margin-bottom: 25px;
 }
 
 .ticker {
-    font-size: 26px;
-    font-weight: 800;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -1px;
 }
 
 .price {
-    font-size: 22px;
-    color: #4ade80;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    color: #49664f;
+}
+
+#companyName {
+    color: #85857d !important;
+    font-size: 13px;
+    margin-top: 4px;
 }
 
 canvas {
     width: 100%;
-    height: 300px;
-    background: #0c1117;
-    border-radius: 12px;
+    height: 290px;
+    background: #f6f3ed;
+    border: 1px solid #e1ddd5;
+    border-radius: 3px;
 }
+
+
+/* =========================================
+   TIMELINE
+========================================= */
 
 .timeline {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 25px;
+    gap: 12px;
+    margin-top: 22px;
 }
 
 .timeline-line {
     flex: 1;
-    height: 6px;
-    background: #29313c;
-    border-radius: 20px;
+    height: 2px;
+    background: #d5d1c8;
+    border-radius: 0;
     position: relative;
 }
 
 .timeline-progress {
-    height: 100%;
-    background: #4ade80;
+    height: 2px;
+    background: #526b55;
     width: 0%;
-    border-radius: 20px;
 }
 
 .year {
-    font-weight: 700;
-    font-size: 18px;
-    min-width: 55px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    color: #555951;
+    min-width: 40px;
 }
+
+
+/* =========================================
+   PORTFOLIO METRICS
+========================================= */
 
 .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 1px;
+    background: #d9d4ca;
+    border: 1px solid #d9d4ca;
     margin-bottom: 20px;
 }
 
 .metric {
-    background: #161c24;
-    padding: 18px;
-    border-radius: 12px;
+    background: #fbfaf7;
+    padding: 17px;
 }
 
 .metric-label {
-    color: #8d98a7;
-    font-size: 13px;
+    color: #8a8981;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
     margin-bottom: 8px;
 }
 
 .metric-value {
-    font-size: 23px;
-    font-weight: 800;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 500;
 }
 
 .green {
-    color: #4ade80;
+    color: #49664f;
 }
 
 .red {
-    color: #f87171;
+    color: #9a554d;
 }
 
+
+/* =========================================
+   MARKET EVENT
+========================================= */
+
 .event {
-    background: #171d25;
-    padding: 18px;
-    border-radius: 12px;
-    margin-bottom: 14px;
+    background: #f3f0e9;
+    border-left: 3px solid #526b55;
+    padding: 19px;
+    margin-bottom: 18px;
 }
 
 .event-year {
-    color: #4ade80;
-    font-weight: 800;
-    margin-bottom: 7px;
+    color: #667069;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 9px;
 }
 
 .event-title {
-    font-weight: 700;
-    font-size: 17px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    color: #252924;
 }
 
 .event-description {
-    color: #8d98a7;
-    margin-top: 6px;
-    line-height: 1.5;
+    color: #777870;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.6;
 }
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
 
 .actions {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 6px;
     margin-top: 20px;
 }
 
 button {
     border: none;
-    padding: 15px;
-    border-radius: 10px;
-    font-weight: 800;
+    padding: 13px;
+    border-radius: 4px;
+    font-weight: 700;
     cursor: pointer;
-    font-size: 14px;
-    transition: 0.2s;
+    font-size: 12px;
+    transition: all 0.18s ease;
 }
 
 button:hover {
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .hold {
-    background: #29313c;
-    color: white;
+    background: #e4e1d9;
+    color: #4c504b;
+}
+
+.hold:hover {
+    background: #dad6cc;
 }
 
 .sell {
-    background: #f87171;
-    color: #180b0b;
+    background: #eadbd7;
+    color: #79483f;
+}
+
+.sell:hover {
+    background: #e3d1cc;
 }
 
 .buy {
-    background: #4ade80;
-    color: #07120b;
+    background: #526b55;
+    color: #f7f5ef;
 }
 
-.decision-log {
-    margin-top: 20px;
+.buy:hover {
+    background: #425a47;
 }
+
+
+/* =========================================
+   DECISION LOG
+========================================= */
 
 .decision {
     display: flex;
     justify-content: space-between;
     padding: 13px 0;
-    border-bottom: 1px solid #252d38;
+    border-bottom: 1px solid #e1ddd5;
 }
 
 .decision-name {
+    font-size: 13px;
     font-weight: 700;
 }
 
 .decision-date {
-    color: #8d98a7;
-    font-size: 13px;
+    color: #96958e;
+    font-size: 11px;
+    margin-top: 3px;
 }
+
+
+/* =========================================
+   MARKET CONTEXT
+========================================= */
+
+#context {
+    color: #777870;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   FINAL RESULTS
+========================================= */
 
 .final {
     margin-top: 30px;
-    padding: 30px;
-    border-radius: 18px;
-    background: linear-gradient(
-        135deg,
-        #14251b,
-        #11161d
-    );
-    border: 1px solid #285437;
+    padding: 35px;
+    background: #34483a;
+    color: #f7f5ef;
+    border-radius: 5px;
 }
 
 .final h2 {
-    font-size: 30px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: 32px;
     margin-top: 0;
+}
+
+.final p {
+    color: #c5cdc5;
 }
 
 .final-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
+    gap: 1px;
+    background: rgba(255,255,255,0.12);
+    margin-top: 25px;
 }
 
 .final-stat {
-    background: rgba(255,255,255,0.04);
+    background: rgba(0,0,0,0.08);
     padding: 18px;
-    border-radius: 12px;
 }
 
 .final-stat small {
-    color: #8d98a7;
+    color: #bfc8bf;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .final-stat strong {
     display: block;
-    font-size: 23px;
-    margin-top: 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-top: 7px;
+}
+
+.final .green {
+    color: #d6e5d5;
 }
 
 .reset {
-    margin-top: 20px;
-    background: white;
-    color: black;
+    margin-top: 25px;
+    background: #f5f2eb;
+    color: #34483a;
 }
+
+.reset:hover {
+    background: white;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 850px) {
 
@@ -429,6 +614,18 @@ button:hover {
 
     .capital-options {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .start-card {
+        padding: 40px 28px;
+    }
+
+    .start-card h1 {
+        font-size: 45px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
     }
 
 }
