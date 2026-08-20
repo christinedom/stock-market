@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Market Time Machine</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+            background: #0b0f14;
+            color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 24px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #4ade80;
+        }
+
+        .cash {
+            background: #141a22;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid #252d38;
+        }
+
+        .hero {
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #8d98a7;
+            font-size: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: #11161d;
+            border: 1px solid #242c36;
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .chart-card {
+            min-height: 420px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .ticker {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .price {
+            font-size: 22px;
+            color: #4ade80;
+        }
+
+        canvas {
+            width: 100%;
+            height: 300px;
+            background: #0c1117;
+            border-radius: 12px;
+        }
+
+        .timeline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .timeline-line {
+            flex: 1;
+            height: 6px;
+            background: #29313c;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .timeline-progress {
+            height: 100%;
+            background: #4ade80;
+            width: 0%;
+            border-radius: 20px;
+        }
+
+        .year {
+            font-weight: 700;
+            font-size: 18px;
+            min-width: 55px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .metric {
+            background: #161c24;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .metric-label {
+            color: #8d98a7;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .green {
+            color: #4ade80;
+        }
+
+        .red {
+            color: #f87171;
+        }
+
+        .event {
+            background: #171d25;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .event-year {
+            color: #4ade80;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .event-title {
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .event-description {
+            color: #8d98a7;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hold {
+            background: #29313c;
+            color: white;
+        }
+
+        .sell {
+            background: #f87171;
+            color: #180b0b;
+        }
+
+        .buy {
+            background: #4ade80;
+            color: #07120b;
+        }
+
+        .decision-log {
+            margin-top: 20px;
+        }
+
+        .decision {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 0;
+            border-bottom: 1px solid #252d38;
+        }
+
+        .decision-name {
+            font-weight: 700;
+        }
+
+        .decision-date {
+            color: #8d98a7;
+            font-size: 13px;
+        }
+
+        .final {
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 18px;
+            background: linear-gradient(
+                135deg,
+                #14251b,
+                #11161d
+            );
+            border: 1px solid #285437;
+        }
+
+        .final h2 {
+            font-size: 30px;
+            margin-top: 0;
+        }
+
+        .final-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .final-stat {
+            background: rgba(255,255,255,0.04);
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .final-stat small {
+            color: #8d98a7;
+        }
+
+        .final-stat strong {
+            display: block;
+            font-size: 23px;
+            margin-top: 6px;
+        }
+
+        .reset {
+            margin-top: 20px;
+            background: white;
+            color: black;
+        }
+
+        @media (max-width: 850px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .final-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">
+            📈 Market <span>Time Machine</span>
+        </div>
+
+        <div class="cash">
+            Starting Cash:
+            <strong id="startingCash">$10,000</strong>
+        </div>
+    </header>
+
+
+    <section class="hero">
+
+        <h1>
+            What if you invested in AAPL in 2015?
+        </h1>
+
+        <p>
+            Travel through market history. Make decisions.
+            See what your future would have looked like.
+        </p>
+
+    </section>
+
+
+    <div class="grid">
+
+        <!-- LEFT -->
+        <div>
+
+            <div class="card chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+                        <div class="ticker">AAPL</div>
+                        <div style="color:#8d98a7;">
+                            Apple Inc.
+                        </div>
+                    </div>
+
+                    <div class="price" id="currentPrice">
+                        $30.00
+                    </div>
+
+                </div>
+
+                <canvas id="chart"></canvas>
+
+                <div class="timeline">
+
+                    <div class="year" id="currentYear">
+                        2015
+                    </div>
+
+                    <div class="timeline-line">
+                        <div
+                            class="timeline-progress"
+                            id="progress">
+                        </div>
+                    </div>
+
+                    <div class="year">
+                        2025
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card" style="margin-top:20px;">
+
+                <h2>
+                    Your Portfolio
+                </h2>
+
+                <div class="portfolio-grid">
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Portfolio Value
+                        </div>
+
+                        <div
+                            class="metric-value"
+                            id="portfolioValue">
+                            $10,000
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Cash
+                        </div>
+
+                        <div
+                            class="metric-value"
+                            id="cashValue">
+                            $10,000
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Return
+                        </div>
+
+                        <div
+                            class="metric-value green"
+                            id="returnValue">
+                            0%
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card" style="margin-top:20px;">
+
+                <h2>
+                    Your Decisions
+                </h2>
+
+                <div id="decisionLog">
+                    <div style="color:#8d98a7;">
+                        You haven't made any decisions yet.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT -->
+        <div>
+
+            <div class="card">
+
+                <h2>
+                    📰 Market Event
+                </h2>
+
+                <div class="event">
+
+                    <div
+                        class="event-year"
+                        id="eventYear">
+                        2015
+                    </div>
+
+                    <div
+                        class="event-title"
+                        id="eventTitle">
+                        You enter the market
+                    </div>
+
+                    <div
+                        class="event-description"
+                        id="eventDescription">
+
+                        You have $10,000 in cash.
+                        Apple is trading around $30 per share.
+
+                        What will you do?
+
+                    </div>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <button
+                        class="hold"
+                        onclick="hold()">
+                        HOLD
+                    </button>
+
+                    <button
+                        class="sell"
+                        onclick="sell25()">
+                        SELL 25%
+                    </button>
+
+                    <button
+                        class="sell"
+                        onclick="sellAll()">
+                        SELL EVERYTHING
+                    </button>
+
+                </div>
+
+
+                <button
+                    class="buy"
+                    onclick="buy2000()"
+                    style="width:100%; margin-top:10px;">
+
+                    💰 BUY $2,000
+
+                </button>
+
+
+                <button
+                    class="hold"
+                    onclick="nextYear()"
+                    style="width:100%; margin-top:10px;">
+
+                    ⏩ NEXT YEAR
+
+                </button>
+
+            </div>
+
+
+            <div class="card" style="margin-top:20px;">
+
+                <h2>
+                    🧠 Market Context
+                </h2>
+
+                <div id="context">
+
+                    Apple is beginning a major
+                    growth period.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="final"
+        id="final"
+        style="display:none;">
+
+        <h2>
+            🏆 Your Timeline
+        </h2>
+
+        <p>
+            Here's how your investment journey turned out.
+        </p>
+
+        <div class="final-grid">
+
+            <div class="final-stat">
+
+                <small>
+                    Initial Investment
+                </small>
+
+                <strong id="finalInitial">
+                    $10,000
+                </strong>
+
+            </div>
+
+
+            <div class="final-stat">
+
+                <small>
+                    Final Portfolio
+                </small>
+
+                <strong
+                    id="finalValue"
+                    class="green">
+                    $0
+                </strong>
+
+            </div>
+
+
+            <div class="final-stat">
+
+                <small>
+                    Total Return
+                </small>
+
+                <strong
+                    id="finalReturn"
+                    class="green">
+                    0%
+                </strong>
+
+            </div>
+
+
+            <div class="final-stat">
+
+                <small>
+                    Buy & Hold
+                </small>
+
+                <strong id="buyHold">
+                    $0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="reset"
+            onclick="location.reload()">
+
+            🔄 Try Again
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /*
+     * ==========================================
+     * MARKET DATA
+     * ==========================================
+     *
+     * These are simplified historical prices.
+     *
+     * Later you can replace this with real API data.
+     */
+
+    const market = {
+
+        2015: {
+            price: 30,
+            event: "You enter the market",
+            description:
+                "You have $10,000 in cash. Apple is trading around $30 per share.",
+            context:
+                "Apple is beginning a major growth period."
+        },
+
+        2016: {
+            price: 27,
+            event: "Apple drops",
+            description:
+                "Apple has fallen roughly 10%. Investors are worried about slowing iPhone growth.",
+            context:
+                "Fear is high. This is your first major test."
+        },
+
+        2017: {
+            price: 42,
+            event: "Apple surges",
+            description:
+                "Apple is up dramatically. Your portfolio is looking much healthier.",
+            context:
+                "Technology stocks are entering a major bull market."
+        },
+
+        2018: {
+            price: 39,
+            event: "Market volatility",
+            description:
+                "Trade tensions and rising rates cause technology stocks to sell off.",
+            context:
+                "The market is becoming increasingly nervous."
+        },
+
+        2019: {
+            price: 73,
+            event: "Apple rebounds",
+            description:
+                "Apple's stock has nearly doubled from its 2016 lows.",
+            context:
+                "Services revenue is becoming increasingly important."
+        },
+
+        2020: {
+            price: 115,
+            event: "🚨 COVID CRASH + RECOVERY",
+            description:
+                "Markets crash in March before recovering dramatically.",
+            context:
+                "This is one of the biggest opportunities — and scariest moments — in the simulation."
+        },
+
+        2021: {
+            price: 177,
+            event: "Tech boom",
+            description:
+                "Apple continues climbing as technology stocks surge.",
+            context:
+                "Low interest rates are supporting high-growth companies."
+        },
+
+        2022: {
+            price: 129,
+            event: "🔥 Bear Market",
+            description:
+                "Rising interest rates cause technology stocks to plunge.",
+            context:
+                "Inflation is forcing the Federal Reserve to aggressively raise rates."
+        },
+
+        2023: {
+            price: 192,
+            event: "AI Mania",
+            description:
+                "Technology stocks recover strongly.",
+            context:
+                "The AI boom is driving enormous enthusiasm around technology."
+        },
+
+        2024: {
+            price: 230,
+            event: "Apple keeps climbing",
+            description:
+                "Apple reaches new highs.",
+            context:
+                "Investors remain optimistic about Apple's long-term ecosystem."
+        },
+
+        2025: {
+            price: 250,
+            event: "Final Year",
+            description:
+                "Your time machine journey has reached the end.",
+            context:
+                "Time to see how your decisions performed."
+        }
+
+    };
+
+
+    /*
+     * ==========================================
+     * STATE
+     * ==========================================
+     */
+
+    let years = Object.keys(market);
+
+    let currentIndex = 0;
+
+    let currentYear = 2015;
+
+    let cash = 10000;
+
+    let shares = 0;
+
+    let startingInvestment = 10000;
+
+    let decisions = [];
+
+    let startingPrice = market[2015].price;
+
+
+    /*
+     * Buy & hold shares.
+     *
+     * This never changes.
+     */
+
+    const buyHoldShares =
+        startingInvestment / startingPrice;
+
+
+    /*
+     * ==========================================
+     * HELPERS
+     * ==========================================
+     */
+
+    function money(number) {
+
+        return new Intl.NumberFormat(
+            "en-US",
+            {
+                style: "currency",
+                currency: "USD",
+                maximumFractionDigits: 0
+            }
+        ).format(number);
+
+    }
+
+
+    function portfolioValue() {
+
+        return cash +
+            shares * market[currentYear].price;
+
+    }
+
+
+    function returnPercentage() {
+
+        return (
+            (portfolioValue() - startingInvestment)
+            / startingInvestment
+        ) * 100;
+
+    }
+
+
+    /*
+     * ==========================================
+     * BUY
+     * ==========================================
+     */
+
+    function buy2000() {
+
+        if (cash < 2000) {
+
+            alert("You don't have enough cash.");
+
+            return;
+
+        }
+
+        const price =
+            market[currentYear].price;
+
+        const boughtShares =
+            2000 / price;
+
+        shares += boughtShares;
+
+        cash -= 2000;
+
+        addDecision(
+            "BUY",
+            "$2,000"
+        );
+
+        update();
+
+    }
+
+
+    /*
+     * ==========================================
+     * SELL 25%
+     * ==========================================
+     */
+
+    function sell25() {
+
+        if (shares <= 0) {
+
+            alert("You don't own any shares.");
+
+            return;
+
+        }
+
+        const sharesToSell =
+            shares * 0.25;
+
+        const proceeds =
+            sharesToSell *
+            market[currentYear].price;
+
+        shares -= sharesToSell;
+
+        cash += proceeds;
+
+        addDecision(
+            "SELL 25%",
+            money(proceeds)
+        );
+
+        update();
+
+    }
+
+
+    /*
+     * ==========================================
+     * SELL EVERYTHING
+     * ==========================================
+     */
+
+    function sellAll() {
+
+        if (shares <= 0) {
+
+            alert("You don't own any shares.");
+
+            return;
+
+        }
+
+        const proceeds =
+            shares *
+            market[currentYear].price;
+
+        cash += proceeds;
+
+        shares = 0;
+
+        addDecision(
+            "SELL EVERYTHING",
+            money(proceeds)
+        );
+
+        update();
+
+    }
+
+
+    /*
+     * ==========================================
+     * HOLD
+     * ==========================================
+     */
+
+    function hold() {
+
+        addDecision(
+            "HOLD",
+            "No transaction"
+        );
+
+        update();
+
+    }
+
+
+    /*
+     * ==========================================
+     * NEXT YEAR
+     * ==========================================
+     */
+
+    function nextYear() {
+
+        if (currentIndex >= years.length - 1) {
+
+            finish();
+
+            return;
+
+        }
+
+        currentIndex++;
+
+        currentYear =
+            Number(years[currentIndex]);
+
+        update();
+
+    }
+
+
+    /*
+     * ==========================================
+     * DECISION LOG
+     * ==========================================
+     */
+
+    function addDecision(
+        action,
+        amount
+    ) {
+
+        decisions.push({
+
+            year: currentYear,
+
+            action: action,
+
+            amount: amount
+
+        });
+
+    }
+
+
+    /*
+     * ==========================================
+     * UPDATE UI
+     * ==========================================
+     */
+
+    function update() {
+
+        const data =
+            market[currentYear];
+
+
+        document.getElementById(
+            "currentYear"
+        ).textContent =
+            currentYear;
+
+
+        document.getElementById(
+            "currentPrice"
+        ).textContent =
+            money(data.price);
+
+
+        document.getElementById(
+            "eventYear"
+        ).textContent =
+            currentYear;
+
+
+        document.getElementById(
+            "eventTitle"
+        ).textContent =
+            data.event;
+
+
+        document.getElementById(
+            "eventDescription"
+        ).textContent =
+            data.description;
+
+
+        document.getElementById(
+            "context"
+        ).textContent =
+            data.context;
+
+
+        document.getElementById(
+            "portfolioValue"
+        ).textContent =
+            money(portfolioValue());
+
+
+        document.getElementById(
+            "cashValue"
+        ).textContent =
+            money(cash);
+
+
+        const returnPct =
+            returnPercentage();
+
+
+        const returnElement =
+            document.getElementById(
+                "returnValue"
+            );
+
+
+        returnElement.textContent =
+            `${returnPct >= 0 ? "+" : ""}${returnPct.toFixed(1)}%`;
+
+
+        returnElement.className =
+            "metric-value " +
+            (returnPct >= 0 ? "green" : "red");
+
+
+        /*
+         * Progress bar
+         */
+
+        const progress =
+            (currentIndex /
+                (years.length - 1)) *
+            100;
+
+
+        document.getElementById(
+            "progress"
+        ).style.width =
+            `${progress}%`;
+
+
+        /*
+         * Decisions
+         */
+
+        const log =
+            document.getElementById(
+                "decisionLog"
+            );
+
+
+        if (decisions.length === 0) {
+
+            log.innerHTML =
+                `<div style="color:#8d98a7;">
+                    You haven't made any decisions yet.
+                </div>`;
+
+        } else {
+
+            log.innerHTML =
+                decisions
+                    .slice()
+                    .reverse()
+                    .map(
+                        decision => `
+
+                        <div class="decision">
+
+                            <div>
+
+                                <div class="decision-name">
+                                    ${decision.action}
+                                </div>
+
+                                <div class="decision-date">
+                                    ${decision.year}
+                                </div>
+
+                            </div>
+
+                            <div>
+                                ${decision.amount}
+                            </div>
+
+                        </div>
+
+                        `
+                    )
+                    .join("");
+
+        }
+
+
+        drawChart();
+
+    }
+
+
+    /*
+     * ==========================================
+     * FINISH
+     * ==========================================
+     */
+
+    function finish() {
+
+        const finalValue =
+            portfolioValue();
+
+
+        const finalReturn =
+            ((finalValue -
+                startingInvestment)
+                / startingInvestment) *
+            100;
+
+
+        const buyHoldValue =
+            buyHoldShares *
+            market[2025].price;
+
+
+        document.getElementById(
+            "final"
+        ).style.display =
+            "block";
+
+
+        document.getElementById(
+            "finalValue"
+        ).textContent =
+            money(finalValue);
+
+
+        document.getElementById(
+            "finalReturn"
+        ).textContent =
+            `${finalReturn >= 0 ? "+" : ""}${finalReturn.toFixed(1)}%`;
+
+
+        document.getElementById(
+            "buyHold"
+        ).textContent =
+            money(buyHoldValue);
+
+
+        window.scrollTo({
+
+            top:
+                document.body.scrollHeight,
+
+            behavior:
+                "smooth"
+
+        });
+
+    }
+
+
+    /*
+     * ==========================================
+     * CHART
+     * ==========================================
+     */
+
+    function drawChart() {
+
+        const canvas =
+            document.getElementById(
+                "chart"
+            );
+
+        const ctx =
+            canvas.getContext("2d");
+
+
+        const width =
+            canvas.width =
+            canvas.offsetWidth *
+            window.devicePixelRatio;
+
+
+        const height =
+            canvas.height =
+            300 *
+            window.devicePixelRatio;
+
+
+        ctx.clearRect(
+            0,
+            0,
+            width,
+            height
+        );
+
+
+        const prices =
+            years.map(
+                year =>
+                    market[year].price
+            );
+
+
+        const max =
+            Math.max(...prices);
+
+
+        const min =
+            Math.min(...prices);
+
+
+        /*
+         * Draw line
+         */
+
+        ctx.beginPath();
+
+
+        prices.forEach(
+            (price, index) => {
+
+                const x =
+                    (index /
+                        (prices.length - 1)) *
+                    width;
+
+
+                const y =
+                    height -
+                    ((price - min) /
+                        (max - min)) *
+                    (height - 40) -
+                    20;
+
+
+                if (index === 0) {
+
+                    ctx.moveTo(
+                        x,
+                        y
+                    );
+
+                } else {
+
+                    ctx.lineTo(
+                        x,
+                        y
+                    );
+
+                }
+
+            }
+        );
+
+
+        ctx.strokeStyle =
+            "#4ade80";
+
+        ctx.lineWidth =
+            4;
+
+        ctx.stroke();
+
+
+        /*
+         * Current position
+         */
+
+        const currentX =
+            (currentIndex /
+                (prices.length - 1)) *
+            width;
+
+
+        const currentPrice =
+            market[currentYear].price;
+
+
+        const currentY =
+            height -
+            ((currentPrice - min) /
+                (max - min)) *
+            (height - 40) -
+            20;
+
+
+        ctx.beginPath();
+
+        ctx.arc(
+            currentX,
+            currentY,
+            7,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            "#ffffff";
+
+        ctx.fill();
+
+    }
+
+
+    window.addEventListener(
+        "resize",
+        drawChart
+    );
+
+
+    /*
+     * Start the game
+     */
+
+    update();
+
+</script>
+
+</body>
+</html>
